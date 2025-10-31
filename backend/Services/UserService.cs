@@ -28,6 +28,7 @@ namespace task_manager_api.Services
             var user = new User
             {
                 Email = registerDto.Email,
+                Username = registerDto.Username,
                 PasswordHash = _passwordHasher.HashPassword(registerDto.Password)
             };
 
@@ -37,7 +38,9 @@ namespace task_manager_api.Services
             return new UserResponseDto
             {
                 Id = user.Id,
-                Email = user.Email
+                Email = user.Email,
+                Username = user.Username,
+                CreatedAt = user.CreatedAt
             };
 
         }

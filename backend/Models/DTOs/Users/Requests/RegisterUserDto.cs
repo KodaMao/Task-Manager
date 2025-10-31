@@ -10,6 +10,10 @@ namespace task_manager_api.Models.DTOs.Users.Requests
 
         [Required]
         [MinLength(6)]
+        public string Username { get; set; } = string.Empty;
+
+        [Required]
+        [MinLength(6)]
         public string Password { get; set; } = string.Empty;
 
         [Required]
