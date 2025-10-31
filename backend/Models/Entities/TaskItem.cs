@@ -1,4 +1,4 @@
-namespace TaskManager.Models
+namespace task_manager_api.Models.Entities
 {
     public class TaskItem
     {

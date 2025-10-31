@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using TaskManager.Models;
+using task_manager_api.Models.Entities;
 
 namespace TaskManager.Data
 {
