@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using task_manager_api.Services;
+using task_manager_api.Utilities;
 using TaskManager.Data;
 
 DotNetEnv.Env.Load();
@@ -12,6 +14,9 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 
 builder.Services.AddCors(options =>
 {
