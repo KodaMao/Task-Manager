@@ -41,6 +41,32 @@ namespace TaskManager.Data
                     .ValueGeneratedOnAddOrUpdate();
                 entity.HasIndex(e => e.Email).IsUnique();
             });
+
+            modelBuilder.Entity<TaskItem>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+
+                entity.Property(e => e.Title)
+                    .IsRequired()
+                    .HasMaxLength(200);
+
+                entity.Property(e => e.IsDone)
+                    .HasDefaultValue(false);
+
+                entity.Property(e => e.CreatedAt)
+                    .HasColumnType("timestamp with time zone")
+                    .HasDefaultValueSql("NOW()")
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(e => e.UpdatedAt)
+                    .HasColumnType("timestamp with time zone")
+                    .HasDefaultValueSql("NOW()")
+                    .ValueGeneratedOnAddOrUpdate();
+
+                entity.Property(e => e.DueDate)
+                    .HasColumnType("timestamp with time zone");
+
+            });
         }
     }
 }
