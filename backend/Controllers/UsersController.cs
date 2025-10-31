@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using task_manager_api.Models.DTOs.API.Responses;
+using task_manager_api.Models.DTOs.Auth.Responses;
 using task_manager_api.Models.DTOs.Users.Requests;
 using task_manager_api.Models.DTOs.Users.Responses;
 using task_manager_api.Services;
@@ -23,7 +25,12 @@ namespace task_manager_api.Controllers
             try
             {
                 var userResponse = await _userService.RegisterAsync(registerDto);
-                return CreatedAtAction(nameof(Register), new { id = userResponse.Id }, userResponse);
+                return Ok(new ApiResponse<AuthResponseDto>
+                {
+                    Success = true,
+                    Message = "Login successful",
+                    Data = userResponse
+                });
             }
             catch (ArgumentException ex)
             {

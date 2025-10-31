@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using task_manager_api.Models.DTOs.Auth.Responses;
 using task_manager_api.Models.DTOs.Users.Requests;
 using task_manager_api.Models.DTOs.Users.Responses;
 using task_manager_api.Models.Entities;
@@ -12,13 +13,15 @@ namespace task_manager_api.Services
     {
         private readonly ApplicationDbContext _context;
         private readonly IPasswordHasher _passwordHasher;
-        public UserService(ApplicationDbContext context, IPasswordHasher passwordHasher)
+        private readonly ITokenGenerator _tokenGenerator;
+        public UserService(ApplicationDbContext context, IPasswordHasher passwordHasher, ITokenGenerator tokenGenerator)
         {
             _context = context;
             _passwordHasher = passwordHasher;
+            _tokenGenerator = tokenGenerator;
         }
 
-        public async Task<UserResponseDto> RegisterAsync(RegisterUserDto registerDto)
+        public async Task<AuthResponseDto> RegisterAsync(RegisterUserDto registerDto)
         {
             if (await _context.Users.AnyAsync(u => u.Email == registerDto.Email))
             {
@@ -35,12 +38,20 @@ namespace task_manager_api.Services
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
 
-            return new UserResponseDto
+            var token = _tokenGenerator.GenerateToken(user);
+            var refreshToken = _tokenGenerator.GenerateRefreshToken();
+
+            return new AuthResponseDto
             {
-                Id = user.Id,
-                Email = user.Email,
-                Username = user.Username,
-                CreatedAt = user.CreatedAt
+                User = new UserResponseDto
+                {
+                    Id = user.Id,
+                    Email = user.Email,
+                    Username = user.Username
+                },
+                Token = token,
+                RefreshToken = refreshToken,
+                ExpiresAt = DateTime.UtcNow.AddMinutes(60) // Match your JWT settings
             };
 
         }
