@@ -39,6 +39,8 @@ export const AuthProvider = ({ children }) => {
                 password
             });
 
+            console.log('Login response:', response.data);
+
             if (response.data.success) {
                 const { token, user } = response.data.data;
 
@@ -47,10 +49,9 @@ export const AuthProvider = ({ children }) => {
 
                 setUser(user);
                 return { success: true };
-            }
+            } 
         } catch (error) {
-            console.error('Login failed:', error.response?.data || error.message);
-            throw error;
+            return { success: error.response.data.success, error: error.response.data.message };
         }
     };
 
@@ -72,7 +73,7 @@ export const AuthProvider = ({ children }) => {
                 return { success: true };
             }
         } catch (error) {
-            return { success: false, error: error.message };
+             return { success: error.response.data.success, error: error.response.data.message };
         }
     };
 
