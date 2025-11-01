@@ -1,0 +1,128 @@
+.tasks-table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tasks-table th {
+  background-color: #f8f9fa;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 2px solid #dee2e6;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tasks-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 14px;
+}
+
+.tasks-table tr:last-child td {
+  border-bottom: none;
+}
+
+.tasks-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Status indicators */
+.status-indicator {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-indicator.pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-indicator.done {
+  background-color: #d1edff;
+  color: #0c5460;
+}
+
+/* Task states */
+.task-completed {
+  opacity: 0.7;
+  background-color: #f8f9fa;
+}
+
+.task-completed .task-title {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+.task-overdue {
+  background-color: #f8d7da;
+}
+
+.task-overdue:hover {
+  background-color: #f1b0b7;
+}
+
+.overdue-badge {
+  background-color: #dc3545;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+/* Column specific styles */
+.task-id {
+  font-weight: 600;
+  color: #495057;
+}
+
+.task-title {
+  font-weight: 500;
+  color: #212529;
+  display: flex;
+  align-items: center;
+}
+
+.user-id {
+  color: #6c757d;
+  font-family: monospace;
+}
+
+.no-tasks {
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+  font-style: italic;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .tasks-table-container {
+    font-size: 12px;
+  }
+  
+  .tasks-table th,
+  .tasks-table td {
+    padding: 8px 12px;
+  }
+  
+  .tasks-table {
+    min-width: 800px;
+  }
+}

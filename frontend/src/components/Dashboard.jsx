@@ -1,6 +1,7 @@
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import './Dashboard.css';
+import Tasks from './Tasks';
 
 const Dashboard = () => {
   const { user, logout } = useAuth();
@@ -32,22 +33,7 @@ const Dashboard = () => {
           <p>Email: {user?.email}</p>
         </div>
 
-        <div className="dashboard-cards">
-          <div className="card">
-            <h3>Profile Information</h3>
-            <p>Manage your account settings and preferences</p>
-          </div>
-          
-          <div className="card">
-            <h3>Recent Activity</h3>
-            <p>Check your latest actions and notifications</p>
-          </div>
-          
-          <div className="card">
-            <h3>Settings</h3>
-            <p>Customize your experience and preferences</p>
-          </div>
-        </div>
+        <Tasks user={user}  />
       </main>
     </div>
   );
