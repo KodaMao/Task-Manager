@@ -18,7 +18,7 @@ const Login = () => {
     setError('');
 
     const result = await login(email, password);
-    console.log('Login result:', result);
+
     if (result.success) {
       navigate('/dashboard');
     } else {

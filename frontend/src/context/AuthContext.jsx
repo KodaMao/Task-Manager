@@ -39,8 +39,6 @@ export const AuthProvider = ({ children }) => {
                 password
             });
 
-            console.log('Login response:', response.data);
-
             if (response.data.success) {
                 const { token, user } = response.data.data;
 

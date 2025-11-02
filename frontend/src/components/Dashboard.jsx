@@ -28,7 +28,7 @@ const Dashboard = () => {
 
       <main className="dashboard-main">
         <div className="welcome-section">
-          <h2>Hello, {user?.name}!</h2>
+          <h2>Hello, {user?.username}!</h2>
           <p>You have successfully logged into your account.</p>
           <p>Email: {user?.email}</p>
         </div>
