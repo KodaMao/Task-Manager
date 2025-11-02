@@ -1,4 +1,6 @@
-﻿namespace task_manager_api.Models.DTOs.Tasks.Responses
+﻿using task_manager_api.Models.Entities;
+
+namespace task_manager_api.Models.DTOs.Tasks.Responses
 {
     public class TaskDto
     {
@@ -8,6 +10,7 @@
         public DateTime? DueDate { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
+        public PriorityLevel Priority { get; set; }
         public int UserId { get; set; }
     }
 }

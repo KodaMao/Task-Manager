@@ -69,6 +69,7 @@ namespace TaskManager.API
                 IsDone = task.IsDone,
                 DueDate = task.DueDate,
                 CreatedAt = task.CreatedAt,
+                Priority = task.Priority,
                 UserId = task.UserId
             };
         }

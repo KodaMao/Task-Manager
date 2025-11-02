@@ -29,8 +29,8 @@ namespace task_manager_api.Services
                 Title = createTaskDto.Title,
                 DueDate = createTaskDto.DueDate,
                 UserId = createTaskDto.UserId,
-                IsDone = false
-                // CreatedAt and UpdatedAt will be set by database
+                IsDone = createTaskDto.IsDone,
+                Priority = (Models.Entities.PriorityLevel)createTaskDto.PriorityLevel
             };
 
             _context.Tasks.Add(task);
