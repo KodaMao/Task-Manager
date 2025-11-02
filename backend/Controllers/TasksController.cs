@@ -60,6 +60,27 @@ namespace TaskManager.API
             }
         }
 
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteTask(int id)
+        {
+            try
+            {
+                var result = await _taskService.DeleteTaskAsync(id);
+
+                if (!result)
+                {
+                    return NotFound($"Task with ID {id} not found");
+                }
+
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting task with ID {TaskId}", id);
+                return StatusCode(500, "An error occurred while deleting the task");
+            }
+        }
+
         private static TaskDto MapToDto(TaskItem task)
         {
             return new TaskDto

@@ -7,5 +7,6 @@ namespace task_manager_api.Services
     {
         Task<TaskItem> CreateTaskAsync(CreateTaskDto createTaskDto);
         Task<List<TaskItem>> GetTasksByUserAsync(int userId);
+        Task<bool> DeleteTaskAsync(int id);
     }
 }
