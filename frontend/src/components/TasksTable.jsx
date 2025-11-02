@@ -2,7 +2,7 @@ import React from 'react';
 import './TasksTable.css';
 import AddTaskModal from './AddTaskModal';
 
-const TasksTable = ({ tasks, onTaskAdded, userId }) => {
+const TasksTable = ({ tasks, onTaskAdded, userId, onTaskDeleted }) => {
     const [isModalOpen, setIsModalOpen] = React.useState(false);
     // Format date for display
     const formatDate = (dateString) => {
@@ -23,6 +23,10 @@ const TasksTable = ({ tasks, onTaskAdded, userId }) => {
         onTaskAdded(newTask);
     };
 
+      const handleDeleteTask = (taskId) => {
+        onTaskDeleted(taskId);
+    };
+
     return (
         <div className="tasks-table-container">
             <h2>Tasks ({tasks.length})</h2>
@@ -34,6 +38,7 @@ const TasksTable = ({ tasks, onTaskAdded, userId }) => {
                         <th>Status</th>
                         <th>Priority</th>
                         <th>Due Date</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -66,6 +71,15 @@ const TasksTable = ({ tasks, onTaskAdded, userId }) => {
                             </td>
                             <td className="task-due-date">
                                 {formatDate(task.dueDate)}
+                            </td>
+                                         <td className="task-actions">
+                                <button 
+                                    className="delete-btn"
+                                    onClick={() => handleDeleteTask(task.id)}
+                                    title="Delete task"
+                                >
+                                    Delete
+                                </button>
                             </td>
                         </tr>
                     ))}

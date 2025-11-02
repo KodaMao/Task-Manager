@@ -30,9 +30,18 @@ function Tasks({ user }) {
     }
   };
 
+  const handleDeleteTask = async (taskId) => {
+    try {
+      await api.delete(`/Tasks/${taskId}`);
+      fetchTasks();
+    } catch (error) {
+      console.error('Failed to delete task:', error);
+    }
+  };
+
   return (
     <div>
-      <TasksTable tasks={tasks} onTaskAdded={handleAddTask} userId={user.id} />
+      <TasksTable tasks={tasks} onTaskAdded={handleAddTask} userId={user.id}  onTaskDeleted={handleDeleteTask}/>
     </div>
   );
 }

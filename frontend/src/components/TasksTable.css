@@ -126,3 +126,33 @@
     min-width: 800px;
   }
 }
+
+.task-actions {
+    text-align: center;
+    padding: 8px 12px;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+.delete-btn:active {
+    background-color: #bd2130;
+}
+
+/* Ensure table columns have proper spacing */
+.tasks-table th:nth-child(5),
+.tasks-table td:nth-child(5) {
+    width: 100px;
+}
